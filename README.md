@@ -1,0 +1,1 @@
+I am a Computer Science Undergraduate that wants to get into AI engineering. I dont know how to use git and github and I only know basic python and OOP so I have a long way to go. So anyone with any advice me I am all ears please.
