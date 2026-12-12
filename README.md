@@ -1,3 +1,8 @@
-I am a Computer Science Undergraduate that wants to get into AI engineering. I dont know how to use git and github and I only know basic python and OOP so I have a long way to go. So anyone with any advice me I am all ears please.
-I am starting off by learning how to consume APIs with the requests library and also about error handling with APIs like the connection errors, 5** and 4** errors, timeouts, rate limiting and Pagination.
-I am practicing using the PokeAPI because I really liked Pokemon growing up.
+This Simple Project, Calls an API, handles errors, retries retriable errors,with exponential backoff.
+It uses a session object to save time in calling the API.
+The Client Module fetches data from the API.
+The Display Module displays data to the user.
+The Models Module structures the output.
+The paginator fetches different pages.
+ 
+Run the main to start.
