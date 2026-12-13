@@ -42,12 +42,10 @@ class PokeClient:
                     continue
                 else:
                     logger.error(f"HTTP error occurred: {error}")
-                    raise error("Something went wrong")  # re-raise other HTTP errors
+                    raise error  # re-raise other HTTP errors
             except ValueError:
                 logger.error(f"Invalid JSON response from {url}")
-            else:
-                raise RuntimeError(f"Request failed with status code {response.status_code}: {url}")
-            
+                        
             if attempt < RETRIES:
                 time.sleep(BACKOFF * attempt)
 
@@ -60,8 +58,8 @@ class PokeClient:
     def getList(self):
         """Every Pokemon name/url, for searching."""
         if not self.pokemon_list:
-            response = self._get(f"{BASE_URL}/pokemon", params={"limit": 100000}).json()
-            self.pokemon_list = [(pokemon["name"], pokemon["id"]) for pokemon in response["results"]]
+            response = self._get(f"{BASE_URL}/pokemon", params={"limit": 100000})
+            self.pokemon_list = [(pokemon["name"], pokemon["url"]) for pokemon in response["results"]]
         return self.pokemon_list
 
     def getPokemon(self, name):

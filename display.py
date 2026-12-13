@@ -1,7 +1,7 @@
 def show_page(data, page, max_page):
     print(f"\n--- Page {page} of {max_page} ---")
-    for i, item in enumerate(data["results"], start=1):
-        print(f"{i:>2}. {item['name'].title()}")
+    for i, item in enumerate(data["results"]):
+        print(f"{i+1:>2}. {item['name'].title()}")
 
 
 def show_pokemon(pokemon):

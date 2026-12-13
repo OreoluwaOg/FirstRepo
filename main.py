@@ -49,7 +49,8 @@ def run():
                 matches = [p for p in pokemon_list if name.lower() in p[0].lower()]
                 if matches:
                     print("\nMatches:")
-                    for i, (name, id) in enumerate(matches, start=1):
+                    for i, (name, url) in enumerate(matches, start=1):
+                        id = url.replace("https://pokeapi.co/api/v2/pokemon/","").replace("/","")
                         print(f"{i:>2}. {name.title()} (ID: {id})")
                 else:
                     print(f"No matches found for '{name}'.")

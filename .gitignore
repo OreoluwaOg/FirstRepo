@@ -1,0 +1,4 @@
+__pycache__/
+Poke-API/
+Tests/__pycache__/
+Tests/.pytest_cache/
