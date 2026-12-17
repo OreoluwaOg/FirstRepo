@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import patch, Mock
-import FirstRepo.client as client
+import client as client
 import requests
 
 class TestPokeClient:
