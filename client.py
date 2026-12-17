@@ -24,21 +24,21 @@ class PokeClient:
                 return response.json()
             except (requests.exceptions.ConnectionError,
                     requests.exceptions.Timeout) as error:
-                if error == requests.exceptions.ConnectionError:
-                    logger.warning(f"Connection error occurred. Retrying in {BACKOFF * attempt} seconds...")
-                elif error == requests.exceptions.Timeout:
-                    logger.warning(f"Timeout occurred. Retrying in {BACKOFF * attempt} seconds...")
+                if isinstance(error,requests.exceptions.ConnectionError):
+                    logger.warning(f"Connection error occurred. Retrying in {BACKOFF ** attempt} seconds...")
+                elif isinstance(error,requests.exceptions.Timeout):
+                    logger.warning(f"Timeout occurred. Retrying in {BACKOFF ** attempt} seconds...")
                 pass  # retry on connection errors and timeouts
             except requests.exceptions.HTTPError as error:
                 if response.status_code == 429:
                     # Too many requests; wait and retry
-                    logger.warning(f"Rate limited by server. Retrying in {BACKOFF * attempt} seconds...")
-                    time.sleep(BACKOFF * attempt)
+                    logger.warning(f"Rate limited by server. Retrying in {BACKOFF ^ attempt} seconds...")
+                    time.sleep(BACKOFF ^ attempt)
                     continue
                 elif 500 <= response.status_code < 600:
                     # Server error; retry
-                    logger.warning(f"Server error occurred: {response.status_code}. Retrying in {BACKOFF * attempt} seconds...")
-                    time.sleep(BACKOFF * attempt)
+                    logger.warning(f"Server error occurred: {response.status_code}. Retrying in {BACKOFF ^ attempt} seconds...")
+                    time.sleep(BACKOFF ^ attempt)
                     continue
                 else:
                     logger.error(f"HTTP error occurred: {error}")
@@ -47,7 +47,7 @@ class PokeClient:
                 logger.error(f"Invalid JSON response from {url}")
                         
             if attempt < RETRIES:
-                time.sleep(BACKOFF * attempt)
+                time.sleep(BACKOFF ^ attempt)
 
         raise RuntimeError(f"Request failed after {RETRIES} attempts: {url}")
 

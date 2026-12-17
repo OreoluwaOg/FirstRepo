@@ -30,7 +30,7 @@ class TestPokeClient:
         self.timeout = client.TIMEOUT
         self.url = client.BASE_URL
 
-    @patch('FirstRepo.client.requests.Session.get')
+    @patch('client.requests.Session.get')
     def test_getPage_success(self ,mock_get):
         mock_response = Mock()
         mock_response.json.return_value = self.fake_json
@@ -47,7 +47,7 @@ class TestPokeClient:
     ]
     @pytest.mark.parametrize("errors",[401,402,404])
     @pytest.mark.parametrize("method, meth_kwargs ,get_kwargs, endpoints",CALLS)
-    @patch('FirstRepo.client.requests.Session.get')
+    @patch('client.requests.Session.get')
     def test_bad_status_codes(self ,mock_get,method,meth_kwargs,get_kwargs,endpoints,errors):
         mock_response = Mock()
         mock_response.status_code = errors
@@ -59,8 +59,8 @@ class TestPokeClient:
 
     @pytest.mark.parametrize("errors",[requests.exceptions.ConnectionError,requests.exceptions.Timeout])
     @pytest.mark.parametrize("method, meth_kwargs ,get_kwargs, endpoints",CALLS)
-    @patch('FirstRepo.client.requests.Session.get')
-    @patch('FirstRepo.client.time.sleep')
+    @patch('client.requests.Session.get')
+    @patch('client.time.sleep')
     def test_bad_status_codes(self, mock_sleep, mock_get, method, meth_kwargs, get_kwargs, endpoints, errors):
         mock_get.side_effect = errors
         mock_sleep.return_value = None 
@@ -70,7 +70,7 @@ class TestPokeClient:
             assert mock_get.call_count == client.RETRIES
 
     @pytest.mark.parametrize("id",[35,"clefairy"])
-    @patch('FirstRepo.client.requests.Session.get')
+    @patch('client.requests.Session.get')
     def test_get_pokemon(self,mock_get,id):
         mock_response = Mock()
         mock_response.json.return_value = self.fake_json_pokemon
@@ -80,7 +80,7 @@ class TestPokeClient:
         assert data == self.fake_json_pokemon
         mock_get.assert_called_once_with(f"{self.url}/pokemon/{id}",params = None, timeout=self.timeout)
 
-    @patch('FirstRepo.client.requests.Session.get')
+    @patch('client.requests.Session.get')
     def test_get_list(self, mock_get):
         mock_response = Mock()
         mock_response.json.return_value = self.fake_json
